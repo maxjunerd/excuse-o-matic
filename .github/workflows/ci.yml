@@ -18,6 +18,7 @@ jobs:
 
       - name: Run the tests
         run: node --test
+
   deploy:
     needs: test
     runs-on: ubuntu-latest
@@ -27,4 +28,21 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{steps.deployment.outputs.page_url}}
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Change this to your build output folder (e.g., './dist' or './build')
+          # if you aren't serving static files from the root directory.
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
