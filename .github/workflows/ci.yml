@@ -31,17 +31,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Get the code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
-      - name: Keep only the website
-        run: mkdir public cp index.html excuse.js public/
+      - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Keep only the website
+        run: |
+          mkdir -p public
+          cp index.html excuse.js public/
+
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v3
         with:
           path: public
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
