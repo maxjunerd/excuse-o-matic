@@ -18,7 +18,7 @@ jobs:
 
       - name: Run the tests
         run: node --test
-  deplay:
+  deploy:
     needs: test
     runs-on: ubuntu-latest
     permissions:
